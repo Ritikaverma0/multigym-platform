@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #2563eb;
+  --brand-secondary: #0f172a;
+  --brand-accent: #38bdf8;
+  --brand-bg: #0b1120;
+  --brand-surface: #111827;
+  --brand-surface-hover: #1e293b;
+  --brand-text: #f8fafc;
+  --brand-muted: #94a3b8;
+  --brand-border: rgba(148, 163, 184, 0.16);
+  --brand-primary-fg: #ffffff;
+}
+
+@theme {
+  --font-sans: "Inter", "Geist", system-ui, -apple-system, sans-serif;
+  --color-background: var(--brand-bg);
+  --color-foreground: var(--brand-text);
+  --color-muted: var(--brand-muted);
+  --color-border: var(--brand-border);
+  --color-card: var(--brand-surface);
+  --color-accent: var(--brand-primary);
+  --color-accent-hover: var(--brand-accent);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--brand-bg);
+    color: var(--brand-text);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--brand-bg);
+    color: var(--brand-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    border-color: var(--brand-border);
+  }
+}
+
+@keyframes route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.route-enter {
+  min-height: 100vh;
+  animation: route-enter 240ms ease-out both;
+}
+
+.animate-card-enter {
+  animation: card-enter 320ms ease-out both;
+}
+
+a,
+input,
+select,
+textarea {
+  transition-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}
